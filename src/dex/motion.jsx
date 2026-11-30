@@ -16,6 +16,11 @@ export function useSmoothScroll() {
   return () => {lenis?.destroy(); lenis = null; document.documentElement.classList.remove('lenis-on');};
  }, []);
 }
+// Freeze page scrolling while a full-screen sheet is open.
+export function lockScroll(on) {
+ if (lenis) on ? lenis.stop() : lenis.start();
+ document.documentElement.style.overflow = on ? 'hidden' : '';
+}
 export function scrollToId(id) {
  const el = document.getElementById(id);
  if (!el) return;

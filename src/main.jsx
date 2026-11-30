@@ -6,20 +6,23 @@ import {startAnalytics} from './analytics.js';
 import Pokedex from './dex/Pokedex.jsx';
 import FieldNotes from './dex/FieldNotes.jsx';
 import AskRotom from './dex/AskRotom.jsx';
-import {Header, Experience, Contact} from './dex/Sections.jsx';
+import {Header, Experience, Skills, Contact} from './dex/Sections.jsx';
 import About from './dex/About.jsx';
+import DepthBG from './dex/DepthBG.jsx';
 import {useSmoothScroll} from './dex/motion.jsx';
 
 function App() {
  useEffect(startAnalytics, []);
  useSmoothScroll();
  return <MotionConfig reducedMotion="user">
-  <a className="skip" href="#projects">Skip to projects</a>
+  <DepthBG/>
+  <a className="skip" href="#experience">Skip to content</a>
   <Header/>
   <main>
    <Pokedex/>
-   <FieldNotes/>
    <Experience/>
+   <FieldNotes/>
+   <Skills/>
    <About/>
    <Contact/>
   </main>

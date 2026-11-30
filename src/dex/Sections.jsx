@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {AnimatePresence, motion, useInView} from 'motion/react';
-import {experience, resumes} from '../data.js';
+import {experience, resumes, skills} from '../data.js';
 import {nav} from './dex-data.js';
 import {scrollToId, ease, Tilt} from './motion.jsx';
 const base = import.meta.env.BASE_URL;
@@ -55,30 +55,27 @@ const stopName = {'Cadence Design Systems': 'Cadence', 'USC Marshall School of B
 const isNow = e => /present/i.test(e.date);
 
 function Role({e, i, onSeen}) {
- const [open, setOpen] = useState(false);
  const ref = useRef(null);
  const seen = useInView(ref, {margin: '-40% 0px -50% 0px'});
  useEffect(() => {if (seen) onSeen(i);}, [seen]);
  const groups = initiatives[e.name]?.map(([t, p, m]) => [t, [...p.map(k => e.points[k]), ...m.map(k => e.more[k])]]) || [[null, [...e.points, ...e.more]]];
- return <motion.li ref={ref} id={'role-' + i} className={'role ' + (open ? 'open' : '')} {...inView()}>
-  <button className="role-row" aria-expanded={open} onClick={() => setOpen(!open)}>
+ return <motion.li ref={ref} id={'role-' + i} className="role open" {...inView()}>
+  <div className="role-row">
    <span className="role-date mono">{e.date.replace('—', '–')}{isNow(e) && <b className="now">Now</b>}</span>
    <span className="role-main">
     <strong className="role-co">{e.name}</strong>
     <span className="role-title">{e.role} · {e.location}</span>
     <span className="role-preview">{previews[e.name]}</span>
-    {initiatives[e.name] && <span className="role-scope">{initiatives[e.name].map(([t]) => t).join(' · ')}</span>}
    </span>
-   <span className="role-cta"><span>{open ? 'Close' : 'Read more'}</span><motion.span className="role-plus" aria-hidden="true" animate={{rotate: open ? 45 : 0}} transition={{duration: .2}}>+</motion.span></span>
-  </button>
-  <AnimatePresence initial={false}>{open && <motion.div className="role-body" initial={{height: 0, opacity: 0}} animate={{height: 'auto', opacity: 1}} exit={{height: 0, opacity: 0}} transition={{duration: .24, ease}}>
+  </div>
+  <div className="role-body">
    <div className={'role-groups ' + (groups.length > 1 ? 'split' : '')}>
     {groups.map(([t, items]) => <div className="role-group" key={t || 'all'}>
      {t && <h4>{t}</h4>}
      <ul>{items.map(p => <li key={p}>{p}</li>)}</ul>
     </div>)}
    </div>
-  </motion.div>}</AnimatePresence>
+  </div>
  </motion.li>;
 }
 
@@ -122,6 +119,28 @@ export function Experience() {
    <ol className="roles card">{experience.map((e, i) => <Role key={e.name} e={e} i={i} onSeen={onSeen}/>)}</ol>
   </div>
   <BadgeCase/>
+ </section>;
+}
+
+// Skills: four groups, each a card of chips that pop in.
+const skillBlurb = {
+ 'Languages': 'What I write every day.',
+ 'AI & agents': 'Models, retrieval and agent systems.',
+ 'Systems & robotics': 'When it has to be fast or physical.',
+ 'Web & infrastructure': 'Shipping it to real users.',
+};
+export function Skills() {
+ return <section id="skills" className="sec">
+  <SectionHead title="Skills" note="What I reach for, grouped by the kind of work."/>
+  <div className="skills-grid">
+   {skills.map(([title, items], g) => <motion.article className="skill-card" key={title} {...inView(g * .06)} whileHover={{y: -4}}>
+    <div className="skill-head"><span className="mono caps">{String(g + 1).padStart(2, '0')}</span><h3>{title}</h3></div>
+    <p>{skillBlurb[title]}</p>
+    <motion.ul initial="h" whileInView="s" viewport={{once: true}} variants={{s: {transition: {staggerChildren: .03, delayChildren: .1}}}}>
+     {items.split(', ').map(t => <motion.li key={t} variants={{h: {opacity: 0, scale: .85}, s: {opacity: 1, scale: 1}}}>{t}</motion.li>)}
+    </motion.ul>
+   </motion.article>)}
+  </div>
  </section>;
 }
 
