@@ -223,7 +223,8 @@ export const experience = [
 'Validated warehouse metadata and supported data pipeline migration, improving consistency.',
 'Presented clustering results through Power BI dashboards.'
 ], more:[
-'Work spanned data analysis, reporting, and pipeline reliability.'
+'Work spanned data analysis, reporting, and pipeline reliability.',
+'Earned AWS Solutions Architect and Microsoft PL-300 certifications.'
 ], source:'profile'},
 { name:'Springwood', role:'Business Analyst Intern', date:'Feb 2023 — May 2023', location:'Remote', points:[
 'Integrated WebEngage analytics to track user events and funnels.',
@@ -257,6 +258,7 @@ export const knowledge = [
 { id:'about', title:'Profile & contact', section:'about', source:'profile', text:'Aryan Parab is based in San Jose, California, where he is a Generative AI Software Engineering Intern at Cadence Design Systems, and works across AI agents, software systems, and robotics. He is an M.S. Computer Science student at USC graduating in December 2026 and is seeking full-time roles starting January 2027. Email: amparab@usc.edu. Phone: 310-869-1411. LinkedIn: linkedin.com/in/aryan-parab-0b44991b2. GitHub: github.com/aryanparab.' },
 { id:'education', title:'Education', section:'about', source:'profile', text:'Aryan is pursuing an M.S. in Computer Science at the University of Southern California, January 2025–December 2026 (graduating December 2026), GPA 3.85/4.0. He is seeking full-time roles starting January 2027. He earned a Bachelor of Engineering in Computer Engineering at Thadomal Shahani Engineering College, August 2019–May 2023, GPA 9.1/10. Master’s courses taken: Analysis of Algorithms; Information Retrieval and Search Engines; Web Development; Robotics; Operating Systems; Modern Database Architecture; Deep Learning and Its Applications; Game Development.' },
 { id:'interests', title:'Personal interests', section:'interests', source:'profile', text:'Aryan likes soccer, football, history, and mythology. The Mahabharata is his favorite text. His interests also include Greek mythology, Percy Jackson, Harry Potter, Ronaldo, Messi, Real Madrid, AI agents, AI developments, and software engineering.' },
+{ id:'certifications', title:'Certifications', section:'experience', source:'profile', text:'Aryan earned AWS Solutions Architect and Microsoft PL-300 (Power BI Data Analyst) certifications while working at Deloitte.' },
 { id:'awards', title:'Hackathon wins', section:'about', source:'ai', text:'Winner – USC Claude AI Hackathon 2025 (a four-hour build) and USC ACM Hackathon 2026. First runner-up in a quantum hackathon; top 10 in two hackathons during undergraduate study.' },
 ...experience.map((e,i)=>({id:'experience-'+i,title:e.name,section:'experience',source:e.source,text:`${e.role} at ${e.name}, ${e.date}, ${e.location}. ${e.points.join(' ')} ${(e.more||[]).join(' ')}`})),
 ...projects.map(p=>({id:p.id,title:p.name,section:'projects',source:p.source,text:`${p.name} (${p.category}), ${p.date}. ${p.description} ${p.detail} Live: ${p.liveUrl||'not provided'}. Code: ${p.codeUrl||'not provided'}. Video: ${p.videoUrl||'not provided'}. Technologies: ${p.tags.join(', ')}.`})),

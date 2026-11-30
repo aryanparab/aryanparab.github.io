@@ -10,7 +10,7 @@ export const entry = {
   ['Based in', 'San Jose, CA'],
  ],
  // Pokédex-style entry, written from the résumé: a short lead, then three scannable notes.
- lead: 'A builder by nature. It turns messy problems into working AI systems — and doesn’t stop until they’re reliable.',
+ lead: 'Often found where AI meets messy, real systems. It builds agents that write QA tests, spot attack patterns in traffic and work through IT tickets — and won’t call one done until it’s reliable.',
  notes: [
   ['Now', 'Building QA-test, security and Jira automation agents at Cadence · LLM evaluation research at USC Marshall.'],
   ['Next', 'M.S. CS at USC in December 2026 · open to full-time roles from January 2027.'],
@@ -22,6 +22,7 @@ export const highlights = [
  ['Winner', 'USC Claude AI Hackathon ’25'],
  ['Winner', 'USC ACM Hackathon ’26'],
  ['3.85 / 4.0', 'Graduate GPA, USC'],
+ ['Certified', 'AWS Solutions Architect · Microsoft PL-300'],
 ];
 
 export const education = [

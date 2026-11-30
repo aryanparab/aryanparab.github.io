@@ -83,7 +83,8 @@ const badgeCase = [
  {name: 'USC Claude AI Hackathon', result: 'Winner', when: '2025', note: 'Four-hour build', shape: 'star'},
  {name: 'USC ACM Hackathon', result: 'Winner', when: '2026', note: 'USC', shape: 'star'},
  {name: 'Quantum hackathon', result: '1st runner-up', when: 'Undergrad', note: 'Podium finish', shape: 'shield'},
- {name: 'Undergrad hackathons', result: 'Top 10', when: 'Undergrad', note: 'Two hackathons', shape: 'hex'},
+ {name: 'AWS Solutions Architect', result: 'Certified', when: 'At Deloitte', note: 'Amazon Web Services', shape: 'hex'},
+ {name: 'Microsoft PL-300', result: 'Certified', when: 'At Deloitte', note: 'Power BI Data Analyst', shape: 'circle'},
 ];
 const emblem = {
  star: 'M20 3l4.6 10 10.9 1.2-8.2 7.3 2.4 10.7L20 26.6l-9.7 5.6 2.4-10.7-8.2-7.3L15.4 13Z',
@@ -93,7 +94,7 @@ const emblem = {
 };
 function BadgeCase() {
  return <div className="badge-case">
-  <div className="badge-case-head"><h3>Badge case</h3><span>Wins and podiums</span></div>
+  <div className="badge-case-head"><h3>Badge case</h3><span>Wins, podiums and certifications</span></div>
   <ul>{badgeCase.map((b, i) => <motion.li key={b.name} tabIndex={0} {...inView(i * .05)} whileHover={{y: -4}} whileFocus={{y: -4}}>
    <svg viewBox="0 0 40 40" className={'emblem ' + b.shape} aria-hidden="true"><path d={emblem[b.shape]}/>{b.shape === 'shield' && <text x="20" y="25" textAnchor="middle">2</text>}</svg>
    <span className="badge-text"><strong>{b.name}</strong><span>{b.result} · {b.when}</span><em>{b.note}</em></span>
