@@ -56,7 +56,9 @@ export default function About() {
      <h3>From Mumbai to Los Angeles</h3>
      <p>I grew up in Mumbai and studied computer engineering at Thadomal Shahani, then spent a year at Deloitte as an analyst, cleaning and clustering enterprise data and presenting it in Power BI. In January 2025 I moved to Los Angeles for a master’s in computer science at USC, and since May 2026 I’ve been in San Jose as a Generative AI Software Engineering Intern at Cadence. I graduate in December 2026 and am looking for full-time roles starting January 2027.</p>
     </div>
-    <div className="jvisual"><RouteMap/></div>
+    <div className="jvisual"><RouteMap/>
+     <ol className="jroute-legend" aria-hidden="true"><li><i/><strong>Mumbai</strong><span className="mono">2019 · B.E., Deloitte</span></li><li><i/><strong>Los Angeles</strong><span className="mono">2025 · USC</span></li></ol>
+    </div>
    </Entry>
 
    <Entry id="work" i={1} onSeen={setActive}>

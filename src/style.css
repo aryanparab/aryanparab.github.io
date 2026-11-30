@@ -1187,3 +1187,91 @@ body{background:radial-gradient(ellipse 120% 70% at 50% 0%,#ffffff 0%,var(--pape
  .globe-hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){.globe-hud .gh,.globe-core{animation:none}}
+
+/* ---------- Floating header: brand chip + three-dot menu (no bar) ---------- */
+.floatbar{position:fixed;top:14px;left:var(--gutter);right:var(--gutter);z-index:60;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.floatbar>*{pointer-events:auto}
+.fb-brand{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);
+ background:rgba(255,255,255,.55);border:1px solid rgba(28,31,33,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s}
+.fb-brand:hover{background:rgba(255,255,255,.85)}
+.fb-menu{position:relative}
+.fb-dots{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;grid-auto-flow:column;gap:4px;cursor:pointer;
+ background:rgba(255,255,255,.55);border:1px solid rgba(28,31,33,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s,transform .2s}
+.fb-dots i{width:4.5px;height:4.5px;border-radius:50%;background:var(--ink);transition:transform .25s,background .2s}
+.fb-dots:hover{background:rgba(255,255,255,.9)}
+.fb-dots:hover i:nth-child(1){transform:translateY(-2px)}.fb-dots:hover i:nth-child(3){transform:translateY(2px)}
+.fb-dots.on{background:var(--ink)}.fb-dots.on i{background:#fff}
+.fb-dots:focus-visible,.fb-brand:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.fb-nav{position:absolute;right:0;top:54px;min-width:220px;display:grid;gap:2px;padding:8px;border-radius:18px;transform-origin:top right;
+ background:rgba(255,255,255,.86);border:1px solid rgba(28,31,33,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 60px -24px rgba(28,31,33,.45)}
+.fb-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:15px;color:var(--ink);transition:background .15s,color .15s}
+.fb-nav a .mono{font-size:11px;color:var(--slate)}
+.fb-nav a:hover{background:rgba(28,31,33,.05)}
+.fb-nav a[aria-current]{color:var(--red)}.fb-nav a[aria-current] .mono{color:var(--red)}
+.fb-nav .fb-resume{margin-top:4px;justify-content:center;background:var(--red);color:#fff;font-weight:600}
+.fb-nav .fb-resume:hover{background:#9c1d11}
+.journal-tabs{top:70px!important}
+
+/* ---------- About: mobile ---------- */
+@media (max-width:899px){
+ .jentry,.jentry-origin,.jentry-off,.jentry-work{grid-template-columns:minmax(0,1fr)!important;gap:18px;padding:24px 18px}
+ .jentry h3{font-size:26px}
+ .jentry p{font-size:16px;line-height:1.6}
+ .jentry-off .jphoto{order:2;max-width:none}
+ .jphoto img{max-height:340px;transform:none;aspect-ratio:4/3}
+ .journal{border-radius:18px}
+ .journal-tabs{gap:2px;padding:8px;overflow-x:auto;scrollbar-width:none}
+ .journal-tabs::-webkit-scrollbar{display:none}
+ .journal-tabs a{flex:1 0 auto;justify-content:center;padding:8px 10px;font-size:13.5px;white-space:nowrap}
+ .journal-map{margin:0}
+ .city{font-size:34px}.city-sub{font-size:20px}
+ .jlinks button{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px}
+ .jlinks button:hover{transform:none}
+ .jschools{grid-template-columns:minmax(0,1fr)}
+ .jcourses p{line-height:1.6}
+}
+@media (max-width:420px){.fb-brand{font-size:13px;padding:7px 12px 7px 9px}}
+.jroute-legend{display:none}
+@media (max-width:899px){
+ .journal-map .city,.journal-map .city-sub{display:none}
+ .jroute-legend{display:flex;justify-content:space-between;gap:12px;list-style:none;margin:4px 0 0;padding:0}
+ .jroute-legend li{display:flex;flex-direction:column;gap:2px;position:relative;padding-left:16px}
+ .jroute-legend li:last-child{text-align:right;padding:0 16px 0 0}
+ .jroute-legend i{position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+ .jroute-legend li:last-child i{left:auto;right:0}
+ .jroute-legend strong{font-family:var(--serif);font-size:18px}
+ .jroute-legend span{font-size:11.5px;color:var(--slate)}
+}
+
+/* ---------- Menu button only (top-left); hero and sections use the full screen ---------- */
+.floatbar{top:16px;left:16px;right:auto;display:block}
+.fb-brand,.fb-dots{display:none}
+.fb-burger{width:46px;height:46px;border-radius:14px;display:grid;place-content:center;gap:5px;cursor:pointer;
+ background:rgba(255,255,255,.6);border:1px solid rgba(28,31,33,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ box-shadow:0 8px 24px -14px rgba(28,31,33,.5);transition:background .2s}
+.fb-burger i{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s cubic-bezier(.7,0,.2,1),opacity .2s,width .3s,background .2s}
+.fb-burger:hover{background:rgba(255,255,255,.9)}
+.fb-burger:hover i:nth-child(2){width:14px}
+.fb-burger:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.fb-burger.on{background:var(--ink)}
+.fb-burger.on i{background:#fff;width:20px}
+.fb-burger.on i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.fb-burger.on i:nth-child(2){opacity:0}
+.fb-burger.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.fb-nav{left:0;right:auto;top:56px;transform-origin:top left}
+.fb-nav .fb-home{gap:10px;margin-top:4px;border-top:1px solid rgba(28,31,33,.08);border-radius:0 0 12px 12px;padding-top:12px;font-size:13.5px;color:var(--slate)}
+html{scroll-padding-top:16px}
+.kdex{inset:0!important}
+.journal-tabs{top:0!important}
+@media (max-width:899px){
+ .kdex{margin-top:0!important;min-height:100svh!important;display:flow-root}
+}
+/* smaller menu button */
+.floatbar{top:12px;left:12px}
+.fb-burger{width:34px;height:34px;border-radius:10px;gap:3.5px;box-shadow:0 6px 16px -10px rgba(28,31,33,.5)}
+.fb-burger i{width:14px;height:1.5px}
+.fb-burger:hover i:nth-child(2){width:10px}
+.fb-burger.on i{width:14px}
+.fb-burger.on i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.fb-burger.on i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.fb-nav{top:42px;min-width:200px}

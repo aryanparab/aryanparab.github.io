@@ -20,22 +20,37 @@ export function SectionHead({no, title, note}) {
  </motion.header>;
 }
 
+// No bar: just a floating menu button at the top-left; the page uses the full screen.
 export function Header() {
- const [active, setActive] = useState(''), [menu, setMenu] = useState(false), [scrolled, setScrolled] = useState(false);
+ const [active, setActive] = useState(''), [menu, setMenu] = useState(false);
+ const wrap = useRef(null);
  useEffect(() => {
   const io = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting) setActive(e.target.id);}), {rootMargin: '-45% 0px -50% 0px'});
   ['entry', ...nav.map(([id]) => id)].forEach(id => {const el = document.getElementById(id); el && io.observe(el);});
-  const s = () => setScrolled(scrollY > 20); s(); addEventListener('scroll', s, {passive: true});
-  return () => {io.disconnect(); removeEventListener('scroll', s);};
+  return () => io.disconnect();
  }, []);
+ useEffect(() => {
+  if (!menu) return;
+  const out = e => {if (!wrap.current?.contains(e.target)) setMenu(false);};
+  const key = e => {if (e.key === 'Escape') setMenu(false);};
+  addEventListener('pointerdown', out); addEventListener('keydown', key);
+  return () => {removeEventListener('pointerdown', out); removeEventListener('keydown', key);};
+ }, [menu]);
  const go = id => e => {e.preventDefault(); setMenu(false); scrollToId(id);};
- return <header className={'topbar ' + (scrolled ? 'scrolled' : '')}>
-  <a className="brand" href="#entry" onClick={go('entry')}><Ball/><span>Aryan Parab</span><span className="mono brand-no">No. 0001</span></a>
-  <nav className={menu ? 'open' : ''} aria-label="Sections">
-   {nav.map(([id, label]) => <a key={id} href={'#' + id} onClick={go(id)} aria-current={active === id ? 'true' : undefined}>{label}</a>)}
-  </nav>
-  <a className="btn primary small" href={`${base}resumes/${resumes.ai.file}`} target="_blank" rel="noreferrer">Résumé</a>
-  <button className="menu" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu(!menu)}><i/><i/></button>
+ return <header className="floatbar">
+  <div className="fb-menu" ref={wrap}>
+   <button className={'fb-burger' + (menu ? ' on' : '')} aria-expanded={menu} aria-controls="fb-nav" aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu(!menu)}><i/><i/><i/></button>
+   <AnimatePresence>
+    {menu && <motion.nav id="fb-nav" className="fb-nav" aria-label="Sections"
+     initial={{opacity: 0, y: -8, scale: .96}} animate={{opacity: 1, y: 0, scale: 1}} exit={{opacity: 0, y: -6, scale: .97}} transition={{duration: .2, ease}}>
+     {nav.map(([id, label], i) => <motion.a key={id} href={'#' + id} onClick={go(id)} aria-current={active === id ? 'true' : undefined}
+      initial={{opacity: 0, x: -8}} animate={{opacity: 1, x: 0}} transition={{delay: .03 * i + .04, duration: .2}}>
+      <span className="mono">{String(i + 1).padStart(2, '0')}</span>{label}</motion.a>)}
+     <a className="fb-home" href="#entry" onClick={go('entry')}><Ball/>Aryan Parab · Home</a>
+     <a className="fb-resume" href={`${base}resumes/${resumes.ai.file}`} target="_blank" rel="noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+    </motion.nav>}
+   </AnimatePresence>
+  </div>
  </header>;
 }
 
