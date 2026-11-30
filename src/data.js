@@ -2,7 +2,7 @@ import {resumeCorpus} from './resume-corpus.js';
 import {profileDetails} from './profile-details.js';
 export const projects = [
 { id:'supermemory', name:'SuperMemory', category:'AI', icon:'◈', color:'purple', subtitle:'A memory layer for everyday work.', description:'A local multimodal system that captures changing desktop activity, extracts meaning with vision LLMs, and makes past activity searchable in natural language.', detail:'Hierarchical memory compression connects raw observations, timed summaries, entities, and tasks. Structured applications, deadlines, links, and productivity signals persist locally in SQLite and JSON.', tags:['Python','Vision LLMs','SQLite','Vector retrieval'], date:'Jan 2026', source:'ai' },
-{ id:'leveldb', name:'A faster path through LevelDB', category:'Systems', icon:'▤', color:'green', subtitle:'Skip the work. Keep the answer.', description:'Extended an LSM-tree storage engine with ZoneMap metadata and compact bitmasks to skip irrelevant blocks before disk I/O.', detail:'SIMD-assisted filtering adds about 0.3% storage overhead. Benchmarked from 1M to 500M records; selective 10M-record IoT workloads reached up to 31.2× speedup and 92.3% block skipping. Concurrent workloads sustained roughly 25–28× speedups with 96.42% I/O reduction.', tags:['C++','LevelDB','SIMD','LSM trees'], metric:'31.2×', metricLabel:'query speedup on selective workloads', date:'Apr 2026', source:'systems' },
+{ id:'leveldb', name:'A faster path through LevelDB', category:'Systems', icon:'▤', color:'green', subtitle:'Skip the work. Keep the answer.', description:'Modified LevelDB’s LSM-tree storage engine with ZoneMap metadata and compact bitmasks to skip irrelevant blocks before disk I/O.', detail:'SIMD-assisted filtering adds about 0.3% storage overhead. Benchmarked from 1M to 500M records; selective 10M-record IoT workloads reached up to 31.2× speedup and 92.3% block skipping. Concurrent workloads sustained roughly 25–28× speedups with 96.42% I/O reduction.', tags:['C++','LevelDB','SIMD','LSM trees'], metric:'31.2×', metricLabel:'query speedup on selective 10M-record IoT workloads', date:'Apr 2026', source:'systems' },
 { id:'robotics', name:'Learning to move', category:'Robotics', icon:'⌘', color:'orange', subtitle:'From demonstrations to control.', description:'Implemented Behavioral Cloning and DAgger to train continuous-control policies in HalfCheetah and Hopper environments.', detail:'Iterative on-policy data collection mitigated distribution shift and compounding errors. DAgger reached 99.8% of expert return on HalfCheetah and 99.9% on Hopper; Hopper improved 316.7% over Behavioral Cloning.', tags:['PyTorch','MuJoCo','DAgger','OpenAI Gym'], metric:'99.9%', metricLabel:'of expert return on Hopper', date:'Nov 2025', source:'robotics' },
 { id:'database', name:'Data Talker', category:'AI', icon:'⌕', color:'blue', subtitle:'Ask a question. Understand your data.', description:'A natural-language database system that turns requests into validated SQL, executes against DuckDB, and returns explanations and visualizations.', detail:'A four-model architecture separates planning, SQL generation, execution, and visualization. Schema-aware clarification and selective context retrieval resolve ambiguity while reducing unnecessary prompt context.', tags:['React','TypeScript','Python','DuckDB'], date:'Feb 2026', source:'ai' },
 { id:'factual', name:'Factual article generation', category:'AI', icon:'✧', color:'purple', subtitle:'Better writing starts with better grounding.', description:'Fine-tuned Llama 3.2 with supervised learning and preference optimization to reduce hallucinations in news generation.', detail:'Trained on 13,629 articles followed by DPO on 500 preference pairs. A custom evaluation framework measured an 86% reduction in hallucination rates. LoRA used 0.65% trainable parameters; 4-bit quantization reduced memory requirements by about 60%, with sub-2-second inference.', tags:['Llama 3.2','LoRA','DPO','RAG'], metric:'86%', metricLabel:'reduction in measured hallucinations', date:'Jan 2026', source:'research' },
@@ -22,7 +22,7 @@ const projectNotes = {
     "Stores observations, productivity signals, and tasks locally in SQLite and JSON."
   ],
   "leveldb": [
-    "Added ZoneMap metadata and compact bitmasks to skip irrelevant blocks before disk I/O.",
+    "Modified LevelDB to add ZoneMap metadata and compact bitmasks that skip irrelevant blocks before disk I/O.",
     "Used SIMD-assisted filtering with approximately 0.3% storage overhead.",
     "Benchmarked datasets from 1M to 500M records.",
     "Reached up to 31.2× query speedup and 92.3% block skipping on selective 10M-record IoT workloads.",
@@ -191,16 +191,20 @@ projects.push(...[
 export const resumes = {ai:{label:'AI & agents',file:'aryan-ai.pdf'},systems:{label:'Software & systems',file:'aryan-systems.pdf'},robotics:{label:'Robotics',file:'aryan-robotics.pdf'},research:{label:'AI research',file:'aryan-ai-research.pdf'}};
 export const experience = [
 { name:'Cadence Design Systems', role:'Generative AI Software Engineering Intern', date:'May 2026 — Present', location:'San Jose, CA', points:[
-'Planned reusable automation workflows across 1,000+ QA test cases.',
-'Built an autonomous pipeline from QA specifications to executable tests.',
-'Connected Playwright simulations with MCP-based Katalon tools.',
-'Enabled agents to inspect failures, generate fixes, and retry execution.',
-'Built a multi-agent Cloudflare threat-analysis and rule-review pipeline.'
+'Built a coding agent that turns manual QA specs into Playwright/Katalon test scripts; ~200 scripts now cover ~700 test cases.',
+'Planned across a 1,000+ case QA suite with a dependency-aware planner; the agent inspects failures, writes fixes and retries, so scripts typically need only 1–2 manual adjustments.',
+'Built a daily Cloudflare pipeline that clusters traffic by ASN and JA4 and uses an LLM to find attack patterns in each cluster.',
+'Built a shared Jira broker service that centralizes Jira API access for 5–6 internal applications.',
+'Contributed to a planner/thinker multi-agent platform integrating Jira, SharePoint, and Salesforce through MCP tools.'
 ], more:[
-'Dependency-aware planning separates reusable components, shared state, and coordinated multi-step execution.',
-'Traffic analysis combines 24-hour request data, WAF and bot scores, JA4 fingerprints, and IP behavior.',
-'Cooperating agents diagnose threats and rule coverage; a recommendation agent correlates findings and proposes protections.',
-'Scheduled daily execution automates ingestion, preprocessing, rule evaluation, report generation, and delivery to the security team.'
+'Started on my own harness with agent memory over Cadence’s internal LLM API, then moved to GitHub Copilot’s harness via a custom endpoint for better repo context.',
+'Cut per-test automation time from 3–4 hours by hand to about 2 hours.',
+'Flagged clusters go to a rule-recommender agent that proposes new or updated Cloudflare rules.',
+'Every day the security team gets the offending IPs, the problems found, and the recommended rules.',
+'Python on Cadence’s internal AWS, with a load balancer, request queuing, and a MySQL store for usage analytics and API tokens; nearing production rollout.',
+'Automated Active Directory access requests on the broker: a classifier and an open-weight LLM (GPT-OSS) parse each ticket, then the workflow queries AD, requests approval, updates groups, and closes the ticket.',
+'Also automated removal of rescinded hires from internal servers.',
+'Platform work included vector-database FAQ retrieval, role-based access controls, loop-count guardrails, and structured-log observability.'
 ], source:'ai'},
 { name:'USC Marshall School of Business', role:'Research Assistant', date:'Feb 2026 — Present', location:'Los Angeles, CA', points:[
 'Built automated LLM evaluation pipelines with Python and PyTorch.',
@@ -212,50 +216,48 @@ export const experience = [
 'Infrastructure automates experiment execution, result aggregation, and model comparison across configurations.',
 'Evaluation workflows help identify model failure modes and systematically compare AI system behavior.'
 ], source:'ai'},
-{ name:'Deloitte', role:'Backend Engineer', date:'Nov 2023 — Dec 2024', location:'Mumbai, India', points:[
-'Built Python ETL pipelines processing 100K+ records each week.',
-'Organized 50,000+ unstructured documents for data rationalization.',
-'Adapted and tuned K-Means clustering for client requirements.',
-'Validated metadata and built pipelines for warehouse migration.',
+{ name:'Deloitte', role:'Analyst', date:'Nov 2023 — Dec 2024', location:'Mumbai, India', points:[
+'Cleaned, transformed, and integrated enterprise records for data rationalization using Python and SQL.',
+'Applied and tuned clustering methods, including K-Means and DBSCAN, to client requirements.',
+'Tuned parameters iteratively to balance cluster quality and interpretability.',
+'Validated warehouse metadata and supported data pipeline migration, improving consistency.',
 'Presented clustering results through Power BI dashboards.'
 ], more:[
-'Data preparation covered cleaning, transformation, and integration before clustering.',
-'Iterative parameter tuning balanced dataset characteristics, cluster quality, and output interpretability.',
-'Earned AWS Solutions Architect and Microsoft PL-300 certifications.'
+'Work spanned data analysis, reporting, and pipeline reliability.'
 ], source:'profile'},
-{ name:'Springwood', role:'Business Analyst', date:'Feb 2023 — May 2023', location:'Remote', points:[
+{ name:'Springwood', role:'Business Analyst Intern', date:'Feb 2023 — May 2023', location:'Remote', points:[
 'Integrated WebEngage analytics to track user events and funnels.',
 'Designed audience segmentation and targeting strategies.',
 'Built a website with ChatGPT-powered client interactions.',
 'Improved the company website’s SEO, content, and performance.',
-'Advised clients on CRM workflows and customer lifecycle management.'
+'Analyzed CRM workflows and conversion behavior.'
 ], more:[
 'Event and funnel analysis informed marketing campaign optimization.',
 'Audience targeting supported customer engagement and retention across clients.',
 'The lightweight website supported real-time push notifications and automated interactions.'
 ], source:'profile'},
-{ name:'AIESEC in Mumbai', role:'Head of Outgoing Social Sector', date:'Feb 2022 — Feb 2023', location:'Mumbai, India', points:[
+{ name:'AIESEC in Mumbai', role:'Vice President, Outgoing Global Volunteer', date:'Feb 2022 — Feb 2023', location:'Mumbai, India', points:[
 'Established 12+ international partnerships for exchange programs.',
 'Generated ₹2.5+ lakh in income during the post-COVID recovery.',
 'Grew overall operations by 25% with a 20% sales conversion ratio.',
 'Led and coached a cross-functional team of 16.',
-'Placed second in Outgoing Global Volunteer overall operations in AIESEC India.'
+'Managed international volunteer exchange programs aligned with the UN Sustainable Development Goals.'
 ], more:[
 'Tracked global demand and supply to adapt products for the local market.',
 'Curated customer journeys to streamline exchange programs and improve the customer experience.',
 'Coached marketing, sales, customer experience, and international relations teams.',
-'Internship with AIESEC in India, based in Mumbai, Maharashtra.'
+'Exchange programs typically ran 42 days.'
 ], source:'profile'}
 ];
-export const skills = [ ['Languages','Python, TypeScript / JavaScript, C++, C, Java, SQL'], ['AI & agents','PyTorch, TensorFlow, Transformers, Hugging Face, RAG, FAISS, LangChain, MCP, multi-agent systems, LLM evaluation'], ['Systems & robotics','Linux, concurrency, storage engines, SIMD, Behavioral Cloning, DAgger, reinforcement learning, MuJoCo'], ['Web & infrastructure','React, Next.js, FastAPI, Flask, Node.js, PostgreSQL, MongoDB, DuckDB, Docker, AWS EC2 / S3, Git, CI/CD, Playwright'] ];
+export const skills = [ ['Languages','Python, TypeScript / JavaScript, C++, C, Java, SQL'], ['AI & agents','PyTorch, TensorFlow, Transformers, Hugging Face, RAG, FAISS, LangChain, MCP, multi-agent systems, tool calling, LLM evaluation, Claude Code, Cursor'], ['Systems & robotics','Linux, concurrency, storage engines, LevelDB / LSM trees, SIMD, Behavioral Cloning, DAgger, reinforcement learning, MuJoCo'], ['Web & infrastructure','React, Next.js, FastAPI, Flask, Node.js, PostgreSQL, MySQL, MongoDB, SQLite, DuckDB, Docker, AWS EC2 / S3, Git, CI/CD, Playwright'] ];
 export const knowledge = [
-...resumeCorpus,
+// Archival resume experience chunks predate the current Cadence wording; the curated `experience` entries below replace them.
+...resumeCorpus.filter(d=>d.section!=='experience'),
 ...profileDetails,
-{ id:'about', title:'Profile & contact', section:'about', source:'profile', text:'Aryan Parab is based in Los Angeles, California and works across AI agents, software systems, and robotics. Email: amparab@usc.edu. Phone: 310-869-1411. LinkedIn: linkedin.com/in/aryan-parab-0b44991b2. GitHub: github.com/aryanparab.' },
-{ id:'education', title:'Education', section:'about', source:'profile', text:'Aryan is pursuing an M.S. in Computer Science at the University of Southern California, January 2025–December 2026, GPA 4.0/4.0. He earned a Bachelor of Engineering in Computer Engineering at Thadomal Shahani Engineering College, August 2019–May 2023, GPA 9.1/10. Master’s courses taken: Analysis of Algorithms; Information Retrieval and Search Engines; Web Development; Robotics; Operating Systems; Modern Database Architecture; Deep Learning and Its Applications; Game Development.' },
+{ id:'about', title:'Profile & contact', section:'about', source:'profile', text:'Aryan Parab is based in San Jose, California, where he is a Generative AI Software Engineering Intern at Cadence Design Systems, and works across AI agents, software systems, and robotics. He is an M.S. Computer Science student at USC graduating in December 2026 and is seeking full-time roles starting January 2027. Email: amparab@usc.edu. Phone: 310-869-1411. LinkedIn: linkedin.com/in/aryan-parab-0b44991b2. GitHub: github.com/aryanparab.' },
+{ id:'education', title:'Education', section:'about', source:'profile', text:'Aryan is pursuing an M.S. in Computer Science at the University of Southern California, January 2025–December 2026 (graduating December 2026), GPA 3.85/4.0. He is seeking full-time roles starting January 2027. He earned a Bachelor of Engineering in Computer Engineering at Thadomal Shahani Engineering College, August 2019–May 2023, GPA 9.1/10. Master’s courses taken: Analysis of Algorithms; Information Retrieval and Search Engines; Web Development; Robotics; Operating Systems; Modern Database Architecture; Deep Learning and Its Applications; Game Development.' },
 { id:'interests', title:'Personal interests', section:'interests', source:'profile', text:'Aryan likes soccer, football, history, and mythology. The Mahabharata is his favorite text. His interests also include Greek mythology, Percy Jackson, Harry Potter, Ronaldo, Messi, Real Madrid, AI agents, AI developments, and software engineering.' },
-{ id:'certifications', title:'Certifications', section:'experience', source:'profile', text:'Aryan earned AWS Solutions Architect and Microsoft PL-300 certifications while working at Deloitte.' },
-{ id:'awards', title:'Hackathon wins', section:'about', source:'ai', text:'Winner of the four-hour USC Claude AI Hackathon 2025 and USC ACM Hackathon 2026. First runner-up in a quantum hackathon; top 10 in two hackathons during undergraduate study.' },
+{ id:'awards', title:'Hackathon wins', section:'about', source:'ai', text:'Winner – USC Claude AI Hackathon 2025 (a four-hour build) and USC ACM Hackathon 2026. First runner-up in a quantum hackathon; top 10 in two hackathons during undergraduate study.' },
 ...experience.map((e,i)=>({id:'experience-'+i,title:e.name,section:'experience',source:e.source,text:`${e.role} at ${e.name}, ${e.date}, ${e.location}. ${e.points.join(' ')} ${(e.more||[]).join(' ')}`})),
 ...projects.map(p=>({id:p.id,title:p.name,section:'projects',source:p.source,text:`${p.name} (${p.category}), ${p.date}. ${p.description} ${p.detail} Live: ${p.liveUrl||'not provided'}. Code: ${p.codeUrl||'not provided'}. Video: ${p.videoUrl||'not provided'}. Technologies: ${p.tags.join(', ')}.`})),
 ...skills.map(([title,text],i)=>({id:'skills-'+i,title,section:'skills',source: title==='Systems & robotics'?'robotics':'ai',text:`${title}: ${text}.`}))

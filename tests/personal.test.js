@@ -9,8 +9,8 @@ test('random companion facts never repeat the previous entry',()=>{
  for(let i=0;i<funFacts.length;i++)for(const r of [0,.5,.9999]){const next=nextFact(i,()=>r);assert.notEqual(next,i);assert.ok(next>=0&&next<funFacts.length);}
 });
 test('new profile corrections and prior roles are searchable',()=>{
- assert.match(localAnswer('education').answer,/4.0\/4.0/);
- assert.match(localAnswer('Deloitte').answer,/100K\+/);
+ assert.match(localAnswer('education').answer,/3\.85\/4\.0/);
+ assert.match(localAnswer('Deloitte').answer,/K-Means/);
  assert.match(localAnswer('Springwood').answer,/WebEngage/);
  assert.match(localAnswer('Mahabharata').answer,/favorite text/);
  assert.match(localAnswer('GitHub contact').answer,/github.com\/aryanparab/);

@@ -66,7 +66,7 @@ function Hud() {
   <div className="hud-lines"><i/><i/><i/></div>
   <div className="hud-read r1 mono">SCAN <b>{sync}%</b></div>
   <div className="hud-read r2 mono">ID 0001 · SYNC <b className="blink">●</b></div>
-  <div className="hud-read r3 mono">LAT 34.05 · LON −118.24</div>
+  <div className="hud-read r3 mono">LAT 37.34 · LON −121.89</div>
  </div>;
 }
 // Rotating HUD rings around the subject (SVG so the dashes stay crisp).

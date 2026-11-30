@@ -54,7 +54,7 @@ export default function About() {
     <div className="jtext">
      <span className="jkicker mono">Entry 01 · Mumbai → Los Angeles</span>
      <h3>From Mumbai to Los Angeles</h3>
-     <p>I grew up in Mumbai and studied computer engineering at Thadomal Shahani, then spent a year at Deloitte building data pipelines and clustering tens of thousands of documents. In January 2025 I moved to Los Angeles for a master’s in computer science at USC.</p>
+     <p>I grew up in Mumbai and studied computer engineering at Thadomal Shahani, then spent a year at Deloitte as an analyst, cleaning and clustering enterprise data and presenting it in Power BI. In January 2025 I moved to Los Angeles for a master’s in computer science at USC, and since May 2026 I’ve been in San Jose as a Generative AI Software Engineering Intern at Cadence. I graduate in December 2026 and am looking for full-time roles starting January 2027.</p>
     </div>
     <div className="jvisual"><RouteMap/></div>
    </Entry>
@@ -66,7 +66,7 @@ export default function About() {
      <p>I like problems where you can tell whether the answer got better: is the model hallucinating less, is the query faster, does the game state stay consistent? Three places that shows up:</p>
      <ul className="jlinks">
       <li><button onClick={() => scrollToId('role-1')}><span>Evaluating LLMs</span><em>USC Marshall research →</em></button></li>
-      <li><button onClick={() => openProject('leveldb')}><span>Making systems faster</span><em>LevelDB, 31.2× on selective queries →</em></button></li>
+      <li><button onClick={() => openProject('leveldb')}><span>Making systems faster</span><em>LevelDB, up to 31.2× on selective IoT queries →</em></button></li>
       <li><button onClick={() => openProject('sinbad')}><span>Building reliable AI features</span><em>Sinbad AI →</em></button></li>
      </ul>
      <div className="jschools">
