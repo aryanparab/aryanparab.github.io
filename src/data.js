@@ -206,7 +206,7 @@ export const experience = [
 'Also automated removal of rescinded hires from internal servers.',
 'Platform work included vector-database FAQ retrieval, role-based access controls, loop-count guardrails, and structured-log observability.'
 ], source:'ai'},
-{ name:'USC Marshall School of Business', role:'Research Assistant', date:'Feb 2026 — Present', location:'Los Angeles, CA', points:[
+{ name:'USC Marshall School of Business', role:'Research Assistant', date:'Feb 2026 — May 2026', location:'Los Angeles, CA', points:[
 'Built automated LLM evaluation pipelines with Python and PyTorch.',
 'Measured hallucination, factual consistency, and reasoning quality.',
 'Benchmarked models including Claude and Llama.',

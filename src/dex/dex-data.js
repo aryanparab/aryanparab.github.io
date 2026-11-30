@@ -12,7 +12,7 @@ export const entry = {
  // Pokédex-style entry, written from the résumé: a short lead, then three scannable notes.
  lead: 'Often found where AI meets messy, real systems. It builds agents that write QA tests, spot attack patterns in traffic and work through IT tickets — and won’t call one done until it’s reliable.',
  notes: [
-  ['Now', 'Building QA-test, security and Jira automation agents at Cadence · LLM evaluation research at USC Marshall.'],
+  ['Now', 'Building QA-test, security and Jira automation agents at Cadence in San Jose.'],
   ['Next', 'M.S. CS at USC in December 2026 · open to full-time roles from January 2027.'],
   ['Known for', 'Two hackathon wins and a 3.85 GPA at USC.'],
  ],
