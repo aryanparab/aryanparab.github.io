@@ -61,12 +61,8 @@ function Hud() {
  return <div className="hud" aria-hidden="true">
   <i className="hud-c tl"/><i className="hud-c tr"/><i className="hud-c bl"/><i className="hud-c br"/>
   <div className="hud-ruler top"><span className="hud-mark"/></div>
-  <div className="hud-ruler bottom"><span className="hud-mark rev"/></div>
   <div className="hud-sweep"/>
-  <div className="hud-lines"><i/><i/><i/></div>
-  <div className="hud-read r1 mono">SCAN <b>{sync}%</b></div>
-  <div className="hud-read r2 mono">ID 0001 · SYNC <b className="blink">●</b></div>
-  <div className="hud-read r3 mono">LAT 37.34 · LON −121.89</div>
+  <div className="hud-read r1 mono">Entry 0001 · Sync <b>{sync}%</b></div>
  </div>;
 }
 // Rotating HUD rings around the subject (SVG so the dashes stay crisp).
@@ -111,8 +107,6 @@ export default function Pokedex() {
  const px = useMotionValue(0), py = useMotionValue(0);
  const sx = useSpring(px, {stiffness: 80, damping: 18}), sy = useSpring(py, {stiffness: 80, damping: 18});
  const subjectX = useTransform(sx, v => v * 14), subjectY = useTransform(sy, v => v * 8);
- const gearNearX = useTransform(sx, v => v * -40), gearFarX = useTransform(sx, v => v * -16);
- const gearY = useTransform(sy, v => v * -14);
  const move = e => {if (reduce || e.pointerType !== 'mouse') return; const r = stage.current.getBoundingClientRect(); px.set((e.clientX - r.left) / r.width - .5); py.set((e.clientY - r.top) / r.height - .5);};
  const openByClick = () => {const el = sec.current; if (!el) return; const top = el.getBoundingClientRect().top + scrollY; window.scrollTo({top: top + (el.offsetHeight - innerHeight) * .55, behavior: 'smooth'});};
  const info = {style: {opacity: infoOp, x: infoX}};
@@ -120,25 +114,24 @@ export default function Pokedex() {
   <div className="zhero-pin">
    <motion.div className={'kdex ' + (isOpen ? 'open' : 'closed')} ref={stage} style={{'--open': open}} onPointerMove={move} onPointerLeave={() => {px.set(0); py.set(0);}}>
     <div className="zscreen">
-     <div className="z-streak" aria-hidden="true"/><div className="z-streak two" aria-hidden="true"/>
      <Hud/>
      <motion.div className="z-logo" {...info}><span className="z-ring" aria-hidden="true"><i/></span><span>Pokédex</span></motion.div>
-     <span className="z-glyphs mono" aria-hidden="true">Rotom·Dex 0001</span>
 
      <motion.div className="z-info" {...info}>
-      <div className="z-tag"><span className="z-no mono">No. {entry.number}</span><h1>{entry.name}</h1></div>
-      <p className="z-cat">{entry.category}</p>
-      <div className="z-types">{entry.types.map(t => <span key={t} className="z-type"><i aria-hidden="true"/>Type · {t}</span>)}</div>
-      <dl className="z-stats">{entry.stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <div className="z-entry">
-       <p className="z-lead">{entry.lead}</p>
-       <ul className="z-notes">{entry.notes.map(([k, v]) => <li key={k}><span className="mono">{k}</span>{v}</li>)}</ul>
-      </div>
+      <p className="z-eyebrow mono"><span>No. {entry.number}</span>{entry.category}</p>
+      <h1>{entry.name}</h1>
+      <p className="z-role">{entry.types.map(t => <span key={t} className="z-type"><i aria-hidden="true"/>{t}</span>)}
+       <span className="z-where">{entry.stats.find(([k]) => k === 'Based in')?.[1]}</span></p>
+      <p className="z-lead">{entry.lead}</p>
+      <dl className="z-facts">{entry.notes.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}</dl>
+      <motion.nav className="z-actions" aria-label="Entry actions" style={{opacity: ctrlOp}}>
+       <a className="primary" href="#projects" onClick={e => {e.preventDefault(); scrollToId('projects');}}>See projects</a>
+       <a href="#experience" onClick={e => {e.preventDefault(); scrollToId('experience');}}>Experience</a>
+       <a href={`${base}resumes/${resumes.ai.file}`} target="_blank" rel="noreferrer">Résumé ↗</a>
+      </motion.nav>
      </motion.div>
 
      <div className="z-holo">
-      <motion.span className="z-gear far" style={{x: gearFarX, y: gearY}} aria-hidden="true"/>
-      <motion.span className="z-gear near" style={{x: gearNearX, y: gearY}} aria-hidden="true"/>
       <motion.div className="z-beam" style={{opacity: subjOp}} aria-hidden="true">{Array.from({length: 14}, (_, i) => <i key={i} style={{left: `${8 + (i * 37) % 84}%`, animationDelay: `${-i * .45}s`, animationDuration: `${2.6 + (i % 5) * .5}s`}}/>)}</motion.div>
       <HudRings/>
       <Lift/>
@@ -146,12 +139,6 @@ export default function Pokedex() {
        style={{x: subjectX, y: subjectY, opacity: subjOp, scale: subjScale}}/></div>
      </div>
 
-     <motion.nav className="z-controls" aria-label="Entry actions" style={{opacity: ctrlOp}}>
-      <a href="#experience" onClick={e => {e.preventDefault(); scrollToId('experience');}}><b>A</b>Experience</a>
-      <a href="#projects" onClick={e => {e.preventDefault(); scrollToId('projects');}}><b>X</b>Projects</a>
-      <a href={`${base}resumes/${resumes.ai.file}`} target="_blank" rel="noreferrer"><b>+</b>Résumé</a>
-      <a href="#contact" onClick={e => {e.preventDefault(); scrollToId('contact');}}><b>B</b>Contact</a>
-     </motion.nav>
     </div>
 
     <button className="kcaps" onClick={openByClick} aria-label="Open the Pokédex" tabIndex={isOpen ? -1 : 0} style={{pointerEvents: isOpen ? 'none' : 'auto'}}>

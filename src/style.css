@@ -1275,3 +1275,58 @@ html{scroll-padding-top:16px}
 .fb-burger.on i:nth-child(1){transform:translateY(5px) rotate(45deg)}
 .fb-burger.on i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
 .fb-nav{top:42px;min-width:200px}
+
+/* =========== Pass 6: calmer, readable Pokédex entry =========== */
+.zscreen .z-streak,.zscreen .z-glyphs,.zscreen .z-gear,.zscreen .z-beam{display:none}
+.zscreen .hud-c{width:18px;height:18px;border-width:1.5px;border-color:color-mix(in srgb,var(--ink) 55%,transparent);animation:none}
+.zscreen .hud-ruler{opacity:.5}
+.zscreen .hud-sweep{display:none}
+.zscreen .hud-read.r1{top:22px;right:34px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.zscreen .hud-read.r2,.zscreen .hud-read.r3{display:none}
+.zscreen .hud-rings{width:min(70%,380px);top:46%;opacity:.55}
+.zscreen .hr-ticks{display:none}
+.zscreen .lift{width:min(60%,300px);bottom:6%}
+.zscreen .lift-pulse:nth-of-type(n+2){display:none}
+
+/* logo */
+.zscreen .z-logo{top:20px;left:34px;font-size:12px;letter-spacing:.2em;gap:8px}
+.zscreen .z-logo .z-ring{width:14px;height:14px}
+
+/* info column: one clear hierarchy */
+.zscreen .z-info{position:absolute;left:clamp(28px,5vw,80px);top:64px;bottom:48px;width:min(44%,520px);padding:0;display:flex;flex-direction:column;justify-content:center;gap:0;z-index:2}
+.z-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.z-eyebrow span{padding:3px 7px;border-radius:5px;background:var(--ink);color:#fff;letter-spacing:.08em}
+.zscreen .z-info h1{margin:0;font-family:var(--sans);font-weight:600;font-size:clamp(40px,4.2vw,60px);line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.z-role{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:14px 0 0;font-size:14.5px;color:var(--slate)}
+.z-role .z-type{display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--red) 40%,transparent);background:color-mix(in srgb,var(--red) 6%,#fff);color:var(--red);font-weight:600;font-size:13px;text-transform:none;letter-spacing:0}
+.z-role .z-type i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.z-where:before{content:'';display:inline-block;width:5px;height:5px;margin-right:8px;border-radius:50%;background:var(--slate);vertical-align:middle;opacity:.6}
+.zscreen .z-lead{margin:22px 0 0;padding:0;border:0;font-size:clamp(16px,1.25vw,18px);line-height:1.6;font-weight:400;color:color-mix(in srgb,var(--ink) 88%,transparent);max-width:46ch}
+.z-facts{margin:22px 0 0;display:grid;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.z-facts div{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.z-facts dt{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.z-facts dd{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.z-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.z-actions a{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:rgba(255,255,255,.7);transition:border-color .2s,background .2s,color .2s}
+.z-actions a:hover{border-color:var(--ink);background:#fff}
+.z-actions a.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.z-actions a.primary:hover{background:var(--red);border-color:var(--red)}
+
+/* portrait: smaller, sits in the right half */
+.zscreen .z-holo{position:absolute!important;left:50%;right:2%;top:7%;bottom:3%;width:auto;height:auto}
+.zscreen{background:color-mix(in srgb,#f7f9f9 72%,transparent)!important}
+.zscreen .z-subject-wrap{bottom:12%}
+.zscreen .z-subject{height:min(64vh,560px)!important;width:auto!important;max-height:none}
+
+@media (max-width:899px){
+ .zscreen .z-info{position:relative;left:auto;top:auto;transform:none;width:auto;max-height:none;padding:72px 22px 8px}
+ .zscreen .z-info h1{font-size:40px}
+ .zscreen .z-lead{font-size:16px}
+ .z-facts div{grid-template-columns:78px 1fr}
+ .z-actions a{flex:1;justify-content:center;padding:10px 12px}
+ .zscreen .z-holo{position:relative!important;left:auto;right:auto;top:auto;bottom:auto;height:62vh}
+ .zscreen .z-subject{height:52vh!important}
+ .zscreen .hud-read.r1{display:none}
+ .zscreen .z-logo{left:62px;top:22px}
+}
+.z-actions a{white-space:nowrap}
