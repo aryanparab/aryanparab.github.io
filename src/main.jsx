@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {MotionConfig} from 'motion/react';
 import './style.css';
 import {startAnalytics} from './analytics.js';
+import CatchGame from './CatchGame.jsx';
 import Pokedex from './dex/Pokedex.jsx';
 import FieldNotes from './dex/FieldNotes.jsx';
 import AskRotom from './dex/AskRotom.jsx';
@@ -27,6 +28,7 @@ function App() {
    <Contact/>
   </main>
   <AskRotom/>
+  <CatchGame/>
  </MotionConfig>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
